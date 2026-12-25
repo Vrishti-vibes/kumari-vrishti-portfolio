@@ -1,0 +1,24 @@
+# Dependencies & build output
+node_modules/
+.next/
+out/
+build/
+.vercel/
+tsconfig.tsbuildinfo
+
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key
+
+# OS / Logs
+.DS_Store
+Thumbs.db
+*.log
+
+# Raw uncropped root photo backups (normalized versions live in public/images/)
+/*.png
+/*.jpg
+/*.jpeg
+next-env.d.ts
