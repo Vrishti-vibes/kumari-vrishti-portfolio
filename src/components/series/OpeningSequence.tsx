@@ -8,11 +8,11 @@ import { EASE, Magnetic } from "@/components/series/fx";
 
 const TIMELINE = [
   { at: 240, beat: 1 },
-  { at: 1450, beat: 2 },
-  { at: 2250, beat: 3 },
-  { at: 3000, beat: 4 },
-  { at: 3900, beat: 5 },
-  { at: 4600, beat: 6 },
+  { at: 1350, beat: 2 },
+  { at: 2100, beat: 3 },
+  { at: 2850, beat: 4 },
+  { at: 3650, beat: 5 },
+  { at: 4300, beat: 6 },
 ];
 
 export function OpeningSequence({ onDone }: { onDone: () => void }) {
@@ -38,58 +38,72 @@ export function OpeningSequence({ onDone }: { onDone: () => void }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [onDone]);
 
+  const portraitActive = beat >= 4;
+
   return (
     <motion.div
-      className="fixed inset-0 z-[120] overflow-hidden bg-[#090909]"
-      exit={{ opacity: 0, scale: 1.03, filter: "blur(10px)" }}
-      transition={{ duration: 0.85, ease: EASE }}
+      className="fixed inset-0 z-[120] flex flex-col justify-between overflow-hidden bg-[#090909] px-4 pt-6 pb-5 sm:px-8 sm:pt-8 sm:pb-7"
+      exit={{ opacity: 0, scale: 1.02, filter: "blur(8px)" }}
+      transition={{ duration: 0.75, ease: EASE }}
       role="dialog"
       aria-modal="true"
       aria-label="Opening sequence"
     >
-      {/* Letterbox bars */}
+      {/* Letterbox bars (open away at beat 6) */}
       <motion.div
-        className="absolute inset-x-0 top-0 z-30 h-[7vh] bg-black"
+        className="pointer-events-none absolute inset-x-0 top-0 z-30 h-[5vh] bg-black"
         initial={{ y: 0 }}
         animate={{ y: beat >= 6 ? "-100%" : 0 }}
-        transition={{ duration: 1.15, ease: EASE }}
+        transition={{ duration: 1.0, ease: EASE }}
       />
       <motion.div
-        className="absolute inset-x-0 bottom-0 z-30 h-[7vh] bg-black"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[5vh] bg-black"
         initial={{ y: 0 }}
         animate={{ y: beat >= 6 ? "100%" : 0 }}
-        transition={{ duration: 1.15, ease: EASE }}
+        transition={{ duration: 1.0, ease: EASE }}
       />
 
-      {/* Deep wine & burgundy ambient projector wash */}
+      {/* Deep wine & burgundy ambient studio wash */}
       <motion.div
         aria-hidden
-        className="absolute inset-0"
+        className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(58% 52% at 50% 56%, rgba(118, 45, 67, 0.28), rgba(53, 19, 31, 0.14) 55%, transparent 78%)",
+            "radial-gradient(56% 52% at 50% 56%, rgba(118, 45, 67, 0.24), rgba(53, 19, 31, 0.12) 55%, transparent 78%)",
         }}
         initial={{ opacity: 0 }}
-        animate={{ opacity: beat >= 2 ? [0, 0.85, 0.55, 1] : 0 }}
-        transition={{ duration: 1.4 }}
+        animate={{ opacity: beat >= 2 ? [0, 0.8, 0.6, 1] : 0 }}
+        transition={{ duration: 1.2 }}
       />
 
-      {/* Beat 1: Production label */}
+      {/* Top Skip control */}
+      <div className="relative z-40 flex shrink-0 items-center justify-end">
+        <button
+          type="button"
+          onClick={onDone}
+          data-cursor="close"
+          className="font-mono-tech rounded-full border border-[#C5A47E]/25 bg-[#090909]/80 px-4 py-1.5 text-[10px] font-bold uppercase tracking-[0.26em] text-[#96908D] transition hover:border-[#C5A47E] hover:text-[#F3EAE0]"
+        >
+          SKIP INTRO →
+        </button>
+      </div>
+
+      {/* Beat 1: Studio Label overlay */}
       <AnimatePresence>
         {beat === 1 && (
           <motion.div
             key="studio"
-            className="absolute inset-0 flex items-center justify-center"
+            className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center px-4"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0, filter: "blur(6px)" }}
-            transition={{ duration: 0.55 }}
+            transition={{ duration: 0.5 }}
           >
             <motion.p
-              className="font-mono-tech text-xs font-bold text-[#C5A47E] sm:text-sm"
+              className="font-mono-tech text-center text-xs font-bold text-[#C5A47E] sm:text-sm"
               initial={{ letterSpacing: "0.2em", opacity: 0 }}
-              animate={{ letterSpacing: "0.52em", opacity: 1 }}
-              transition={{ duration: 1.35, ease: EASE }}
+              animate={{ letterSpacing: "0.42em", opacity: 1 }}
+              transition={{ duration: 1.1, ease: EASE }}
             >
               {PORTFOLIO_DATA.identity.studioLabel}
             </motion.p>
@@ -97,91 +111,96 @@ export function OpeningSequence({ onDone }: { onDone: () => void }) {
         )}
       </AnimatePresence>
 
-      {/* Beat 4: Real standing portrait reveal */}
-      <motion.div
-        className="absolute inset-x-0 bottom-0 z-0 mx-auto flex h-[76vh] max-w-[920px] items-end justify-center sm:h-[82vh]"
-        initial={{ opacity: 0, scale: 1.06, filter: "blur(14px) brightness(0.32)" }}
-        animate={
-          beat >= 4
-            ? { opacity: 1, scale: 1, filter: "blur(0px) brightness(1)" }
-            : {}
-        }
-        transition={{ duration: 1.35, ease: EASE }}
-      >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={PORTFOLIO_DATA.identity.photos.standingHalf}
-          alt={PORTFOLIO_DATA.identity.fullName}
-          width={1024}
-          height={1536}
-          className="h-full w-auto max-w-none object-contain object-bottom [mask-image:linear-gradient(to_bottom,black_66%,transparent_98%)]"
-        />
-      </motion.div>
-      <div
-        aria-hidden
-        className="absolute inset-0 z-[1] bg-[radial-gradient(72%_64%_at_50%_46%,transparent_36%,rgba(9,9,9,0.88)_100%)]"
-      />
-
-      {/* Beat 2 & 3: Champagne serif title */}
-      <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center px-4 text-center">
-        <motion.h1
-          className="mx-auto max-w-[min(92vw,1120px)] font-display font-semibold leading-[0.94] text-[#F3EAE0]"
-          style={{ fontSize: "clamp(1.85rem, 6.2vw, 5.75rem)" }}
-          initial={{
-            opacity: 0,
-            scale: 1.06,
-            filter: "blur(12px)",
-            letterSpacing: "0.14em",
-          }}
-          animate={
-            beat >= 2
-              ? {
-                  opacity: 1,
-                  scale: 1,
-                  filter: "blur(0px)",
-                  letterSpacing: "0.05em",
-                  y: beat >= 4 ? "-28vh" : 0,
-                }
-              : {}
-          }
-          transition={{ duration: 1.15, ease: EASE }}
+      {/* Center Stage: Vertical Flex Composition (Zero Overlap Guaranteed) */}
+      <div className="relative z-10 flex min-h-0 flex-1 flex-col items-center justify-between py-2">
+        {/* Slot 1: Name & Subtitle */}
+        <motion.div
+          layout
+          transition={{ duration: 0.9, ease: EASE }}
+          className={`flex shrink-0 flex-col items-center text-center ${
+            portraitActive ? "pt-1" : "my-auto"
+          }`}
         >
-          {PORTFOLIO_DATA.identity.upperName}
-        </motion.h1>
+          <motion.h1
+            className="mx-auto max-w-[min(92vw,1080px)] font-display font-semibold leading-[0.96] text-[#F3EAE0]"
+            style={{ fontSize: "clamp(1.75rem, 5.2vw, 4.75rem)" }}
+            initial={{
+              opacity: 0,
+              scale: 1.05,
+              filter: "blur(10px)",
+              letterSpacing: "0.14em",
+            }}
+            animate={
+              beat >= 2
+                ? {
+                    opacity: 1,
+                    scale: 1,
+                    filter: "blur(0px)",
+                    letterSpacing: "0.05em",
+                  }
+                : {}
+            }
+            transition={{ duration: 1.05, ease: EASE }}
+          >
+            {PORTFOLIO_DATA.identity.upperName}
+          </motion.h1>
 
-        <motion.p
-          className="font-mono-tech mt-3 max-w-[92vw] text-[10px] font-bold text-[#C5A47E] sm:text-xs"
-          initial={{ opacity: 0, letterSpacing: "0.45em" }}
-          animate={
-            beat >= 3
-              ? {
-                  opacity: 1,
-                  letterSpacing: "0.28em",
-                  y: beat >= 4 ? "-28vh" : 0,
-                }
-              : {}
-          }
-          transition={{ duration: 1.0, ease: EASE }}
-        >
-          {PORTFOLIO_DATA.identity.seriesTag}
-        </motion.p>
+          <motion.p
+            className="font-mono-tech mt-2 max-w-[92vw] text-[10px] font-bold text-[#C5A47E] sm:text-xs"
+            initial={{ opacity: 0, letterSpacing: "0.4em" }}
+            animate={
+              beat >= 3
+                ? {
+                    opacity: 1,
+                    letterSpacing: "0.26em",
+                  }
+                : {}
+            }
+            transition={{ duration: 0.9, ease: EASE }}
+          >
+            {PORTFOLIO_DATA.identity.seriesTag}
+          </motion.p>
+        </motion.div>
+
+        {/* Slot 2: Portrait strictly below subtitle & strictly above footer role/CTA */}
+        {portraitActive && (
+          <motion.div
+            className="relative my-2 flex min-h-0 w-full flex-1 items-end justify-center overflow-hidden sm:my-3"
+            initial={{ opacity: 0, y: 18, filter: "blur(10px)" }}
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            transition={{ duration: 1.1, ease: EASE }}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={PORTFOLIO_DATA.identity.photos.standingHalf}
+              alt={PORTFOLIO_DATA.identity.fullName}
+              width={1024}
+              height={1536}
+              className="max-h-full w-auto max-w-[90vw] select-none object-contain object-bottom"
+            />
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#090909] to-transparent"
+            />
+          </motion.div>
+        )}
       </div>
 
-      {/* Beat 5 & 6: Role + Enter */}
-      <div className="absolute inset-x-0 bottom-[8vh] z-20 flex flex-col items-center gap-5 px-4 text-center">
+      {/* Slot 3: Bottom Role & Enter CTA (completely separate from portrait) */}
+      <div className="relative z-20 flex shrink-0 flex-col items-center gap-3 pt-2 text-center">
         <motion.p
-          className="font-mono-tech text-[10px] font-bold uppercase tracking-[0.22em] text-[#F3EAE0]/90 sm:text-xs sm:tracking-[0.34em]"
-          initial={{ opacity: 0, y: 12 }}
+          className="font-mono-tech max-w-[92vw] text-[10px] font-bold uppercase tracking-[0.2em] text-[#F3EAE0]/90 sm:text-xs sm:tracking-[0.3em]"
+          initial={{ opacity: 0, y: 10 }}
           animate={beat >= 5 ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7, ease: EASE }}
+          transition={{ duration: 0.65, ease: EASE }}
         >
           {PORTFOLIO_DATA.identity.title}
         </motion.p>
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.88 }}
+          initial={{ opacity: 0, scale: 0.92 }}
           animate={beat >= 6 ? { opacity: 1, scale: 1 } : {}}
-          transition={{ duration: 0.65, ease: EASE }}
+          transition={{ duration: 0.55, ease: EASE }}
         >
           <Magnetic>
             <button
@@ -189,7 +208,7 @@ export function OpeningSequence({ onDone }: { onDone: () => void }) {
               data-cursor="play"
               onClick={onDone}
               tabIndex={beat >= 6 ? 0 : -1}
-              className="group flex items-center gap-3 rounded-full border border-[#C5A47E]/50 bg-[#762D43] px-8 py-3.5 font-sans text-xs font-bold uppercase tracking-[0.18em] text-[#F3EAE0] shadow-[0_12px_40px_rgba(53,19,31,0.75)] transition hover:bg-[#8d3751]"
+              className="group flex items-center gap-3 rounded-full border border-[#C5A47E]/50 bg-[#762D43] px-7 py-3 font-sans text-xs font-bold uppercase tracking-[0.18em] text-[#F3EAE0] shadow-[0_12px_36px_rgba(53,19,31,0.65)] transition hover:bg-[#8d3751]"
             >
               <span className="text-[#C5A47E] transition-transform group-hover:scale-125">
                 ▶
@@ -199,14 +218,6 @@ export function OpeningSequence({ onDone }: { onDone: () => void }) {
           </Magnetic>
         </motion.div>
       </div>
-
-      <button
-        type="button"
-        onClick={onDone}
-        className="font-mono-tech absolute right-4 top-[calc(7vh+12px)] z-40 rounded-full border border-[#C5A47E]/30 bg-[#090909]/75 px-4 py-2 text-[11px] tracking-[0.2em] text-[#96908D] backdrop-blur transition hover:border-[#C5A47E] hover:text-[#F3EAE0]"
-      >
-        SKIP INTRO
-      </button>
     </motion.div>
   );
 }

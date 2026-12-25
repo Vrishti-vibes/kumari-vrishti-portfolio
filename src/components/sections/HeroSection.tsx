@@ -214,17 +214,17 @@ export function HeroSection({
         <div className="portrait-entrance relative z-20 flex min-w-0 items-center justify-center lg:col-span-6 lg:justify-end">
           <div
             ref={portraitScrollRef}
-            className="relative flex h-[450px] w-full max-w-[440px] items-end justify-center sm:h-[560px] sm:max-w-[520px] lg:h-[640px] lg:max-w-[580px]"
+            className="relative flex h-[430px] w-full max-w-[440px] items-end justify-center sm:h-[540px] sm:max-w-[540px] lg:h-[630px] lg:max-w-[600px]"
           >
             {/* Subtle deep wine atmosphere behind portrait — zero white outline */}
             <div
               aria-hidden
-              className="pointer-events-none absolute left-[12%] top-[14%] h-80 w-80 rounded-full bg-[#35131F]/45 blur-[110px]"
+              className="pointer-events-none absolute left-[12%] top-[14%] h-80 w-80 rounded-full bg-[#35131F]/40 blur-[110px]"
             />
 
             <div
               ref={portraitTiltRef}
-              className="relative z-20 flex h-full w-full items-end justify-center overflow-hidden transition-transform duration-200 ease-out"
+              className="relative z-20 flex h-full w-full items-end justify-center transition-transform duration-200 ease-out"
               style={{
                 transform:
                   "perspective(1200px) rotateX(0deg) rotateY(0deg) translateZ(12px)",
@@ -239,13 +239,11 @@ export function HeroSection({
                   height={1254}
                   loading="eager"
                   decoding="async"
-                  className="relative z-20 h-full w-full origin-top scale-[1.18] select-none object-cover object-[51%_4%] sm:scale-[1.2] lg:scale-[1.22]"
-                  style={{
-                    WebkitMaskImage:
-                      "linear-gradient(to bottom, rgba(0,0,0,1) 66%, rgba(0,0,0,0.75) 85%, rgba(0,0,0,0) 100%)",
-                    maskImage:
-                      "linear-gradient(to bottom, rgba(0,0,0,1) 66%, rgba(0,0,0,0.75) 85%, rgba(0,0,0,0) 100%)",
-                  }}
+                  className="relative z-20 max-h-full w-auto max-w-full select-none object-contain object-bottom"
+                />
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-14 bg-gradient-to-t from-[#090909] to-transparent"
                 />
               </div>
             </div>

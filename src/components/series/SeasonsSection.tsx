@@ -45,7 +45,7 @@ export function SeasonsSection() {
               width={1024}
               height={1536}
               loading="lazy"
-              className="relative z-10 mx-auto h-[380px] w-auto object-contain object-bottom [mask-image:linear-gradient(to_bottom,black_85%,transparent_100%)]"
+              className="relative z-10 mx-auto h-[380px] w-auto max-w-full object-contain object-bottom"
             />
             <div className="relative z-20 border-t border-[#C5A47E]/15 bg-[#090909]/80 px-5 py-4">
               <p className="font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[#C5A47E]">

@@ -52,13 +52,13 @@ export function AboutSection() {
                   width={1254}
                   height={1254}
                   loading="lazy"
-                  className="absolute inset-0 z-10 h-full w-full object-cover object-[50%_10%] [mask-image:linear-gradient(to_bottom,black_76%,transparent_100%)]"
+                  className="relative z-10 h-full w-full object-contain object-bottom"
                 />
                 <div
                   aria-hidden
                   className="absolute inset-x-0 bottom-0 z-20 h-32 bg-gradient-to-t from-[#090909] via-[#090909]/75 to-transparent"
                 />
-                <div className="relative z-30 flex w-full items-end justify-between p-6">
+                <div className="absolute inset-x-0 bottom-0 z-30 flex items-end justify-between p-6">
                   <div>
                     <p className="font-mono-tech text-[10px] uppercase tracking-[0.26em] text-[#C5A47E]">
                       {PORTFOLIO_DATA.identity.location}

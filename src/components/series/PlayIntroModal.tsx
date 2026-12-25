@@ -101,7 +101,7 @@ export function PlayIntroModal({ onClose }: { onClose: () => void }) {
         animate={
           phase === "intro"
             ? { scale: 1.08, opacity: 0.92 }
-            : { scale: 1, opacity: 0.42 }
+            : { scale: 1, opacity: 0.56 }
         }
         transition={{ duration: 1.3, ease: EASE }}
       >
@@ -111,13 +111,13 @@ export function PlayIntroModal({ onClose }: { onClose: () => void }) {
           alt={`${PORTFOLIO_DATA.identity.fullName} working at laptop`}
           width={1254}
           height={1254}
-          className="h-[78vh] w-auto max-w-none object-contain object-bottom [mask-image:linear-gradient(to_bottom,black_65%,transparent_98%)]"
+          className="h-[78vh] w-auto max-w-full object-contain object-bottom"
         />
       </motion.div>
 
       <div
         aria-hidden
-        className="absolute inset-0 bg-[radial-gradient(65%_65%_at_35%_45%,rgba(53,19,31,0.5),rgba(9,9,9,0.88)_75%)]"
+        className="absolute inset-0 bg-[radial-gradient(65%_65%_at_35%_45%,rgba(53,19,31,0.38),rgba(9,9,9,0.72)_75%)]"
       />
 
       {/* Progress bars */}
